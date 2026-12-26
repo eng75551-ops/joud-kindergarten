@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روضة الأميرة جود | عالم الحروف والأرقام</title>
+    <!-- تحميل خط تجوال العربي الأنيق والمناسب للأطفال -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- مكتبة المؤثرات الصوتية الخفيفة Tone.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        joud: {
+                            pink: '#FF85B3',
+                            lightPink: '#FFF0F6',
+                            purple: '#9B72CF',
+                            blue: '#60B5FF',
+                            lightBlue: '#EEF7FF',
+                            gold: '#FFD166',
+                            mint: '#70E0A0',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'bounce-soft': 'bounceSoft 2s infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        bounceSoft: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #FFF5F9 0%, #F0F7FF 50%, #F6F0FF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px rgba(155, 114, 207, 0.1);
+        }
+
+        .princess-frame {
+            border-radius: 30px;
+            border: 5px solid #ffffff;
+            box-shadow: 0 18px 40px rgba(255, 133, 179, 0.25);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .princess-frame:hover {
+            transform: scale(1.03) rotate(1deg);
+        }
+
+        .letter-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .letter-card:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 12px 24px rgba(155, 114, 207, 0.2);
+        }
+        .letter-card:active {
+            transform: scale(0.95);
+        }
+
+        /* شريط تمرير ناعم */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #FF85B3, #9B72CF);
+            border-radius: 10px;
+        }
+
+        /* تأثير الخلفية المنقطة الناعمة */
+        .bg-dots {
+            background-image: radial-gradient(#FF85B3 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased bg-dots">
+
+    <!-- رسائل التنبيه المخصصة (بديل alert) -->
+    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[90%] max-w-md pointer-events-none"></div>
+
+    <!-- الشريط العلوي (يظهر بعد تسجيل الدخول) -->
+    <header id="main-header" class="hidden sticky top-0 z-40 glass-card border-b border-pink-100/80 px-4 py-3 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- الشعار -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-joud-pink to-joud-purple flex items-center justify-center text-white shadow-md overflow-hidden border-2 border-white">
+                    <img src="جود1.jpg" alt="الأميرة جود" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fa-solid fa-crown text-xl\'></i>';">
+                </div>
+                <div>
+                    <h1 class="font-black text-lg sm:text-xl bg-gradient-to-r from-joud-purple to-joud-pink bg-clip-text text-transparent leading-tight">
+                        روضة الأميرة جود
+                    </h1>
+                    <p id="header-user-greeting" class="text-xs font-bold text-slate-500">أهلاً يا بطل ✨</p>
+                </div>
+            </div>
+
+            <!-- أزرار التنقل -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0">
+                <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 bg-gradient-to-r from-joud-pink to-joud-purple text-white shadow-md">
+                    <i class="fa-solid fa-house"></i> <span>الرئيسية</span>
+                </button>
+                <button onclick="switchTab('letters')" data-tab="letters" class="nav-btn px-3 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 text-slate-600 hover:bg-pink-50">
+                    <i class="fa-solid fa-font"></i> <span>الحروف</span>
+                </button>
+                <button onclick="switchTab('numbers')" data-tab="numbers" class="nav-btn px-3 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 text-slate-600 hover:bg-blue-50">
+                    <i class="fa-solid fa-123"></i> <span>الأرقام</span>
+                </button>
+                <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-3 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 text-slate-600 hover:bg-purple-50">
+                    <i class="fa-solid fa-gamepad"></i> <span>الألعاب</span>
+                </button>
+                <!-- زر لوحة المديرة -->
+                <button id="admin-nav-btn" onclick="switchTab('admin')" data-tab="admin" class="hidden nav-btn px-3 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 text-amber-600 bg-amber-50 hover:bg-amber-100 border border-amber-200">
+                    <i class="fa-solid fa-crown"></i> <span>الزوار</span>
+                </button>
+            </nav>
+
+            <!-- إحصائيات النجوم + تسجيل الخروج -->
+            <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-amber-600 font-extrabold text-sm shadow-sm">
+                    <i class="fa-solid fa-star text-amber-400 animate-spin" style="animation-duration: 6s;"></i>
+                    <span id="user-stars-count">0</span>
+                </div>
+                <button onclick="logout()" title="تسجيل الخروج" class="w-9 h-9 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-500 flex items-center justify-center transition-colors border border-rose-200">
+                    <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================== -->
+    <!-- 1. شاشة الترحيب وتسجيل الدخول (تظهر أول ما يفتح الموقع) -->
+    <!-- ======================================================== -->
+    <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-5xl glass-card rounded-[36px] p-5 sm:p-10 relative overflow-hidden">
+            <!-- ديكورات خلفية ناعمة -->
+            <div class="absolute -top-16 -right-16 w-48 h-48 bg-joud-pink/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-16 -left-16 w-56 h-56 bg-joud-blue/25 rounded-full blur-3xl"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- القسم الأيمن: صور الأميرة جود والعبارات التحفيزية -->
+                <div class="lg:col-span-6 text-center space-y-5">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-100 to-purple-100 border border-white shadow-sm">
+                        <i class="fa-solid fa-sparkles text-joud-pink"></i>
+                        <span class="text-xs sm:text-sm font-extrabold text-joud-purple">مرحباً بكم في عالم التعلم والمرح</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black text-slate-800 leading-tight">
+                        أهلاً بك في <br>
+                        <span class="bg-gradient-to-r from-joud-pink via-joud-purple to-joud-blue bg-clip-text text-transparent">
+                            روضة الأميرة جود
+                        </span>
+                    </h1>
+
+                    <!-- عبارة تحفيزية متغيرة رقيقة -->
+                    <div class="bg-white/80 rounded-2xl p-3 sm:p-4 border border-pink-100 shadow-sm min-h-[68px] flex items-center justify-center">
+                        <p id="motivational-quote" class="text-sm sm:text-base font-bold text-joud-purple transition-opacity duration-500">
+                            ✨ أنت ذكي وجميل، وكل يوم تتعلم فيه شيئاً جديداً يجعلك نجمة لامعة!
+                        </p>
+                    </div>
+
+                    <!-- عرض صورتي الأميرة جود بشكل متداخل ورهيب -->
+                    <div class="flex items-center justify-center gap-3 sm:gap-5 pt-2">
+                        <div class="w-36 h-44 sm:w-44 sm:h-56 relative animate-float">
+                            <img src="جود1.jpg" alt="الأميرة جود 1" class="w-full h-full object-cover princess-frame"
+                                 onerror="this.src='https://placehold.co/300x400/FFF0F6/FF85B3?text=جود+1'">
+                            <span class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-amber-300 text-white flex items-center justify-center shadow-lg border-2 border-white">
+                                <i class="fa-solid fa-crown text-sm"></i>
+                            </span>
+                        </div>
+                        <div class="w-36 h-44 sm:w-44 sm:h-56 relative animate-float-slow mt-6">
+                            <img src="جود2.jpg" alt="الأميرة جود 2" class="w-full h-full object-cover princess-frame"
+                                 onerror="this.src='https://placehold.co/300x400/EEF7FF/60B5FF?text=جود+2'">
+                            <span class="absolute -bottom-3 -left-3 w-9 h-9 rounded-full bg-joud-pink text-white flex items-center justify-center shadow-lg border-2 border-white">
+                                <i class="fa-solid fa-heart text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- القسم الأيسر: نموذج تسجيل الدخول -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white rounded-[28px] p-6 sm:p-8 shadow-xl border border-purple-100">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-joud-pink to-joud-purple text-white flex items-center justify-center text-3xl shadow-lg">
+                                <i class="fa-solid fa-child-reaching"></i>
+                            </div>
+                            <h2 class="text-2xl font-black text-slate-800">تسجيل الدخول</h2>
+                            <p class="text-sm text-slate-500 font-medium mt-1">اكتب اسمك لنبدأ رحلة الحروف والأرقام مع الأميرة جود!</p>
+                        </div>
+
+                        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">الاسم الجميل</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-user absolute right-4 top-1/2 -translate-y-1/2 text-joud-pink"></i>
+                                    <input type="text" id="login-name" required placeholder="مثال: سارة، محمد، جود..."
+                                           class="w-full pr-11 pl-4 py-3.5 rounded-2xl border-2 border-slate-100 focus:border-joud-pink focus:outline-none bg-slate-50/50 font-bold text-slate-700 transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">دورك في الروضة</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="role" value="child" checked onchange="toggleAdminPass(false)" class="peer sr-only">
+                                        <div class="p-3 rounded-2xl border-2 border-slate-100 peer-checked:border-joud-pink peer-checked:bg-pink-50 text-center transition-all">
+                                            <i class="fa-solid fa-star text-joud-pink text-lg mb-1"></i>
+                                            <p class="text-sm font-bold text-slate-700">طفل / ولي أمر</p>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="role" value="admin" onchange="toggleAdminPass(true)" class="peer sr-only">
+                                        <div class="p-3 rounded-2xl border-2 border-slate-100 peer-checked:border-joud-purple peer-checked:bg-purple-50 text-center transition-all">
+                                            <i class="fa-solid fa-crown text-joud-purple text-lg mb-1"></i>
+                                            <p class="text-sm font-bold text-slate-700">الإدارة (جود)</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- حقل رمز الإدارة السري (الافتراضي: 2026) -->
+                            <div id="admin-pass-group" class="hidden animate-fade-in">
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">رمز الإدارة السري</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-lock absolute right-4 top-1/2 -translate-y-1/2 text-joud-purple"></i>
+                                    <input type="password" id="admin-password" placeholder="الرمز الافتراضي: 2026"
+                                           class="w-full pr-11 pl-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-joud-purple focus:outline-none bg-slate-50/50 font-bold text-slate-700">
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">يمكنك الدخول بكلمة مرور الإدارة لمشاهدة سجل الزوار.</p>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-joud-pink via-joud-purple to-joud-blue text-white font-black text-lg shadow-lg hover:shadow-xl hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-2">
+                                <span>دخول إلى الروضة</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 2. المحتوى الرئيسي للتطبيق (بعد تسجيل الدخول)            -->
+    <!-- ======================================================== -->
+    <main id="app-content" class="hidden max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-10 space-y-8">
+
+        <!-- تبويب: الصفحة الرئيسية -->
+        <section id="tab-home" class="tab-panel space-y-8 animate-fade-in">
+            <!-- بانر ترحيبي ضخم يدمج صورتي جود -->
+            <div class="glass-card rounded-[32px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden">
+                <div class="lg:col-span-7 space-y-5 relative z-10">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-joud-pink font-extrabold text-xs sm:text-sm">
+                        <i class="fa-solid fa-heart"></i> أهلاً بك يا <span id="hero-user-name">بطل</span> في عالمنا السعيد
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-slate-800 leading-tight">
+                        لنتعلم معاً في <br>
+                        <span class="bg-gradient-to-r from-joud-pink to-joud-purple bg-clip-text text-transparent">روضة الأميرة جود</span>
+                    </h2>
+                    <p id="home-quote" class="text-base sm:text-lg font-bold text-slate-600 leading-relaxed">
+                        كل حرف تتعلمه اليوم هو خطوة جميلة نحو مستقبل مشرق، أنت رائع!
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="switchTab('letters')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-joud-pink to-rose-400 text-white font-black shadow-lg hover:scale-105 transition-transform flex items-center gap-2">
+                            <i class="fa-solid fa-font"></i> ابدأ الحروف العربية
+                        </button>
+                        <button onclick="switchTab('numbers')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-joud-blue to-sky-500 text-white font-black shadow-lg hover:scale-105 transition-transform flex items-center gap-2">
+                            <i class="fa-solid fa-123"></i> ابدأ عالم الأرقام
+                        </button>
+                        <button onclick="switchTab('quiz')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-joud-purple to-violet-500 text-white font-black shadow-lg hover:scale-105 transition-transform flex items-center gap-2">
+                            <i class="fa-solid fa-gamepad"></i> العب واجمع النجوم
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex items-center justify-center gap-4">
+                    <img src="جود1.jpg" alt="جود" class="w-36 h-48 sm:w-44 sm:h-56 object-cover princess-frame -rotate-3" onerror="this.src='https://placehold.co/300x400/FFF0F6/FF85B3?text=جود+1'">
+                    <img src="جود2.jpg" alt="جود" class="w-36 h-48 sm:w-44 sm:h-56 object-cover princess-frame rotate-3 mt-6" onerror="this.src='https://placehold.co/300x400/EEF7FF/60B5FF?text=جود+2'">
+                </div>
+            </div>
+
+            <!-- بطاقات الأقسام -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div onclick="switchTab('letters')" class="glass-card rounded-3xl p-6 cursor-pointer hover:scale-[1.03] transition-all border-b-8 border-joud-pink group">
+                    <div class="w-16 h-16 rounded-2xl bg-pink-100 text-joud-pink flex items-center justify-center text-3xl mb-4 group-hover:rotate-6 transition-transform">
+                        أ ب
+                    </div>
+                    <h3 class="text-2xl font-black text-slate-800 mb-2">الحروف العربية</h3>
+                    <p class="text-slate-500 font-medium text-sm">تعلم 28 حرفاً بالصوت والصورة والكلمات المشوقة مع نطق واضح وممتع.</p>
+                </div>
+
+                <div onclick="switchTab('numbers')" class="glass-card rounded-3xl p-6 cursor-pointer hover:scale-[1.03] transition-all border-b-8 border-joud-blue group">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-100 text-joud-blue flex items-center justify-center text-3xl font-black mb-4 group-hover:rotate-6 transition-transform">
+                        ١٢٣
+                    </div>
+                    <h3 class="text-2xl font-black text-slate-800 mb-2">الأرقام والعد</h3>
+                    <p class="text-slate-500 font-medium text-sm">من الصفر إلى العشرين مع أشكال ورموز ملونة لتسهيل العد والحساب.</p>
+                </div>
+
+                <div onclick="switchTab('quiz')" class="glass-card rounded-3xl p-6 cursor-pointer hover:scale-[1.03] transition-all border-b-8 border-joud-purple group">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-100 text-joud-purple flex items-center justify-center text-3xl mb-4 group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-slate-800 mb-2">الألعاب والتحدي</h3>
+                    <p class="text-slate-500 font-medium text-sm">اختبر ذكاءك في لعبة الحروف والأرقام واجمع أكبر عدد من النجوم الذهبية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- تبويب: الحروف العربية -->
+        <section id="tab-letters" class="tab-panel hidden space-y-6 animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-3xl font-black text-slate-800 flex items-center gap-3">
+                        <span class="w-12 h-12 rounded-2xl bg-joud-pink text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-font"></i></span>
+                        عالم الحروف العربية
+                    </h2>
+                    <p class="text-slate-500 font-bold mt-1">اضغط على أي حرف لسماع نطقه ورؤية المثال الجميل</p>
+                </div>
+            </div>
+
+            <!-- بطاقة العرض التفاعلية للحرف المختار -->
+            <div id="letter-display-card" class="glass-card rounded-[32px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border-2 border-pink-200">
+                <div class="flex items-center gap-6">
+                    <div id="selected-letter-char" class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-br from-joud-pink to-joud-purple text-white flex items-center justify-center text-6xl sm:text-7xl font-black shadow-xl">
+                        أ
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-3">
+                            <h3 id="selected-letter-name" class="text-3xl sm:text-4xl font-black text-slate-800">ألف</h3>
+                            <span id="selected-letter-emoji" class="text-4xl sm:text-5xl">🐰</span>
+                        </div>
+                        <p id="selected-letter-word" class="text-xl sm:text-2xl font-extrabold text-joud-purple">أَرنب</p>
+                        <p id="selected-letter-praise" class="text-sm font-bold text-joud-pink">أحسنت! استمر في التعلم يا بطل ⭐</p>
+                    </div>
+                </div>
+                <button onclick="speakCurrentLetter()" class="px-6 py-4 rounded-2xl bg-joud-pink hover:bg-pink-500 text-white font-black text-lg shadow-lg flex items-center gap-3 transition-transform active:scale-95">
+                    <i class="fa-solid fa-volume-high text-xl"></i> اسمع النطق
+                </button>
+            </div>
+
+            <!-- شبكة الحروف الـ 28 -->
+            <div id="letters-grid" class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-7 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- تبويب: الأرقام -->
+        <section id="tab-numbers" class="tab-panel hidden space-y-6 animate-fade-in">
+            <div>
+                <h2 class="text-3xl font-black text-slate-800 flex items-center gap-3">
+                    <span class="w-12 h-12 rounded-2xl bg-joud-blue text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-123"></i></span>
+                    عالم الأرقام والعد (٠ - ٢٠)
+                </h2>
+                <p class="text-slate-500 font-bold mt-1">اضغط على أي رقم لتشاهده بالرموز وتسمع نطقه</p>
+            </div>
+
+            <!-- بطاقة العرض التفاعلية للرقم المختار -->
+            <div class="glass-card rounded-[32px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border-2 border-blue-200">
+                <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-right w-full">
+                    <div id="selected-number-val" class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-br from-joud-blue to-sky-400 text-white flex items-center justify-center text-6xl sm:text-7xl font-black shadow-xl shrink-0">
+                        ١
+                    </div>
+                    <div class="space-y-3 flex-1">
+                        <h3 id="selected-number-name" class="text-3xl sm:text-4xl font-black text-slate-800">واحد (1)</h3>
+                        <div id="selected-number-visual" class="flex flex-wrap justify-center sm:justify-start gap-2 text-3xl bg-blue-50/70 p-3 rounded-2xl border border-blue-100 min-h-[56px]">
+                            ⭐
+                        </div>
+                    </div>
+                </div>
+                <button onclick="speakCurrentNumber()" class="px-6 py-4 rounded-2xl bg-joud-blue hover:bg-sky-500 text-white font-black text-lg shadow-lg flex items-center gap-3 transition-transform active:scale-95 shrink-0">
+                    <i class="fa-solid fa-volume-high text-xl"></i> اسمع الرقم
+                </button>
+            </div>
+
+            <!-- شبكة الأرقام -->
+            <div id="numbers-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- تبويب: الألعاب والتحدي -->
+        <section id="tab-quiz" class="tab-panel hidden space-y-6 animate-fade-in">
+            <div class="glass-card rounded-[32px] p-6 sm:p-10 max-w-3xl mx-auto text-center space-y-6 border-2 border-purple-200">
+                <div class="flex items-center justify-center gap-3">
+                    <span class="px-4 py-1.5 rounded-full bg-purple-100 text-joud-purple font-black text-sm">تحدي الذكاء</span>
+                    <span class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-600 font-black text-sm">نقاطك: <span id="quiz-score">0</span> ⭐</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-800" id="quiz-question">أين يبدأ حرف كلمة "أرنب"؟</h2>
+                <div id="quiz-emoji" class="text-7xl py-2 animate-bounce-soft">🐰</div>
+
+                <div id="quiz-options" class="grid grid-cols-2 gap-4 pt-2"></div>
+
+                <div id="quiz-feedback" class="hidden p-4 rounded-2xl font-black text-lg"></div>
+
+                <button onclick="generateQuizQuestion()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-joud-purple to-joud-pink text-white font-black shadow-lg hover:scale-105 transition-transform">
+                    سؤال جديد <i class="fa-solid fa-rotate mr-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- تبويب: لوحة تحكم الإدارة (لمعرفة من دخل الموقع) -->
+        <section id="tab-admin" class="tab-panel hidden space-y-6 animate-fade-in">
+            <div class="glass-card rounded-[32px] p-6 sm:p-8 border-2 border-amber-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800 flex items-center gap-3">
+                            <span class="w-12 h-12 rounded-2xl bg-amber-400 text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-crown"></i></span>
+                            لوحة إدارة روضة الأميرة جود
+                        </h2>
+                        <p class="text-slate-500 font-bold mt-1">سجل الزوار والأطفال الذين قاموا بتسجيل الدخول للموقع</p>
+                    </div>
+                    <button onclick="clearVisitorLogs()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-sm border border-rose-200 flex items-center gap-2">
+                        <i class="fa-solid fa-trash"></i> مسح السجل
+                    </button>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-pink-50 rounded-2xl p-4 border border-pink-100">
+                        <p class="text-sm font-bold text-slate-500">إجمالي الزيارات المسجلة</p>
+                        <p id="stat-total-visits" class="text-3xl font-black text-joud-pink mt-1">0</p>
+                    </div>
+                    <div class="bg-blue-50 rounded-2xl p-4 border border-blue-100">
+                        <p class="text-sm font-bold text-slate-500">عدد الأطفال المميزين</p>
+                        <p id="stat-unique-users" class="text-3xl font-black text-joud-blue mt-1">0</p>
+                    </div>
+                    <div class="bg-amber-50 rounded-2xl p-4 border border-amber-100">
+                        <p class="text-sm font-bold text-slate-500">آخر زائر للموقع</p>
+                        <p id="stat-last-visitor" class="text-xl font-black text-amber-600 mt-2 truncate">-</p>
+                    </div>
+                </div>
+
+                <!-- جدول الزوار -->
+                <div class="overflow-x-auto bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <table class="w-full text-right">
+                        <thead class="bg-slate-50 border-b border-slate-100">
+                            <tr>
+                                <th class="p-4 text-sm font-black text-slate-600">#</th>
+                                <th class="p-4 text-sm font-black text-slate-600">الاسم</th>
+                                <th class="p-4 text-sm font-black text-slate-600">الدور</th>
+                                <th class="p-4 text-sm font-black text-slate-600">وقت الدخول</th>
+                                <th class="p-4 text-sm font-black text-slate-600">النجوم</th>
+                            </tr>
+                        </thead>
+                        <tbody id="visitors-table-body" class="divide-y divide-slate-100 text-sm font-bold text-slate-700">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 p-4 rounded-2xl bg-purple-50 border border-purple-100 text-xs sm:text-sm font-bold text-joud-purple">
+                    <i class="fa-solid fa-circle-info ml-1"></i>
+                    ملاحظة تقنية: لأن الموقع مستضاف على GitHub Pages (استضافة ثابتة)، يتم حفظ سجل الدخول حالياً في ذاكرة المتصفح (`localStorage`). لرؤية زوارك من مختلف الأجهزة في العالم، يمكنك مستقبلاً ربطه بقاعدة بيانات سحابية بسهولة.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer id="main-footer" class="hidden text-center py-6 px-4 text-slate-500 font-bold text-sm">
+        صُنع بكل حب لـ <span class="text-joud-pink font-black">الأميرة جود</span> 💖 | جميع الحقوق محفوظة © 2026
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. البيانات الأساسية (الحروف، الأرقام، العبارات)
+        // ==========================================
+        const motivationalQuotes = [
+            "✨ أنت ذكي وجميل، وكل يوم تتعلم فيه شيئاً جديداً يجعلك نجمة لامعة!",
+            "🌸 أهلاً بك في روضة الأميرة جود، حيث يتحول التعلم إلى متعة وضحك!",
+            "🌟 كل حرف تتعلمه اليوم هو مفتاح جميل لعالم مليء بالمفاجآت!",
+            "💖 لا تخف من المحاولة، فالأبطال يتعلمون خطوة بخطوة بابتسامة!",
+            "🎀 أنت مبدع ورائع، والأميرة جود فخورة جداً بك وبمجهودك!"
+        ];
+
+        const arabicLetters = [
+            { char: 'أ', name: 'ألف', word: 'أَرنب', emoji: '🐰', color: 'from-pink-400 to-rose-400' },
+            { char: 'ب', name: 'باء', word: 'بَطة', emoji: '🦆', color: 'from-amber-400 to-orange-400' },
+            { char: 'ت', name: 'تاء', word: 'تُفاح', emoji: '🍎', color: 'from-red-400 to-pink-500' },
+            { char: 'ث', name: 'ثاء', word: 'ثَعلب', emoji: '🦊', color: 'from-orange-400 to-amber-500' },
+            { char: 'ج', name: 'جيم', word: 'جَمل', emoji: '🐪', color: 'from-yellow-400 to-amber-500' },
+            { char: 'ح', name: 'حاء', word: 'حِصان', emoji: '🐴', color: 'from-emerald-400 to-teal-500' },
+            { char: 'خ', name: 'خاء', word: 'خَروف', emoji: '🐑', color: 'from-sky-400 to-blue-500' },
+            { char: 'د', name: 'دال', word: 'دُب', emoji: '🐻', color: 'from-amber-500 to-yellow-500' },
+            { char: 'ذ', name: 'ذال', word: 'ذُرة', emoji: '🌽', color: 'from-yellow-400 to-lime-500' },
+            { char: 'ر', name: 'راء', word: 'رُمان', emoji: '🫐', color: 'from-rose-400 to-red-500' },
+            { char: 'ز', name: 'زاي', word: 'زَرافة', emoji: '🦒', color: 'from-amber-400 to-orange-500' },
+            { char: 'س', name: 'سين', word: 'سَمكة', emoji: '🐟', color: 'from-cyan-400 to-blue-500' },
+            { char: 'ش', name: 'شين', word: 'شَمس', emoji: '☀️', color: 'from-yellow-400 to-orange-400' },
+            { char: 'ص', name: 'صاد', word: 'صَقر', emoji: '🦅', color: 'from-indigo-400 to-purple-500' },
+            { char: 'ض', name: 'ضاد', word: 'ضِفدع', emoji: '🐸', color: 'from-green-400 to-emerald-500' },
+            { char: 'ط', name: 'طاء', word: 'طَائرة', emoji: '✈️', color: 'from-sky-400 to-indigo-500' },
+            { char: 'ظ', name: 'ظاء', word: 'ظَرف', emoji: '✉️', color: 'from-pink-400 to-purple-400' },
+            { char: 'ع', name: 'عين', word: 'عِنب', emoji: '🍇', color: 'from-purple-500 to-violet-500' },
+            { char: 'غ', name: 'غين', word: 'غَزال', emoji: '🦌', color: 'from-amber-400 to-rose-400' },
+            { char: 'ف', name: 'فاء', word: 'فِيل', emoji: '🐘', color: 'from-slate-400 to-sky-500' },
+            { char: 'ق', name: 'قاف', word: 'قَمر', emoji: '🌙', color: 'from-indigo-500 to-blue-500' },
+            { char: 'ك', name: 'كاف', word: 'كِتاب', emoji: '📚', color: 'from-teal-400 to-cyan-500' },
+            { char: 'ل', name: 'لام', word: 'لَيمون', emoji: '🍋', color: 'from-yellow-300 to-amber-400' },
+            { char: 'م', name: 'ميم', word: 'مَوز', emoji: '🍌', color: 'from-amber-300 to-yellow-500' },
+            { char: 'ن', name: 'نون', word: 'نَحلة', emoji: '🐝', color: 'from-yellow-400 to-amber-500' },
+            { char: 'هـ', name: 'هاء', word: 'هَدية', emoji: '🎁', color: 'from-pink-500 to-rose-500' },
+            { char: 'و', name: 'واو', word: 'وَردة', emoji: '🌹', color: 'from-rose-400 to-pink-500' },
+            { char: 'ي', name: 'ياء', word: 'يَد', emoji: '✋', color: 'from-blue-400 to-indigo-500' }
+        ];
+
+        const arabicNumbers = [
+            { val: 0, ar: '٠', name: 'صفر', emoji: '🫧' },
+            { val: 1, ar: '١', name: 'واحد', emoji: '⭐' },
+            { val: 2, ar: '٢', name: 'اثنان', emoji: '🦋' },
+            { val: 3, ar: '٣', name: 'ثلاثة', emoji: '🍎' },
+            { val: 4, ar: '٤', name: 'أربعة', emoji: '🌸' },
+            { val: 5, ar: '٥', name: 'خمسة', emoji: '🎈' },
+            { val: 6, ar: '٦', name: 'ستة', emoji: '🍓' },
+            { val: 7, ar: '٧', name: 'سبعة', emoji: '🐥' },
+            { val: 8, ar: '٨', name: 'ثمانية', emoji: '🍭' },
+            { val: 9, ar: '٩', name: 'تسعة', emoji: '🚗' },
+            { val: 10, ar: '١٠', name: 'عشرة', emoji: '💎' },
+            { val: 11, ar: '١١', name: 'أحد عشر', emoji: '🌟' },
+            { val: 12, ar: '١٢', name: 'اثنا عشر', emoji: '🍬' },
+            { val: 13, ar: '١٣', name: 'ثلاثة عشر', emoji: '🎀' },
+            { val: 14, ar: '١٤', name: 'أربعة عشر', emoji: '🌷' },
+            { val: 15, ar: '١٥', name: 'خمسة عشر', emoji: '🧸' },
+            { val: 16, ar: '١٦', name: 'ستة عشر', emoji: '🍪' },
+            { val: 17, ar: '١٧', name: 'سبعة عشر', emoji: '🌈' },
+            { val: 18, ar: '١٨', name: 'ثمانية عشر', emoji: '🍉' },
+            { val: 19, ar: '١٩', name: 'تسعة عشر', emoji: '🎵' },
+            { val: 20, ar: '٢٠', name: 'عشرون', emoji: '👑' }
+        ];
+
+        // الحالة الحالية للتطبيق
+        let currentUser = null;
+        let currentLetter = arabicLetters[0];
+        let currentNumber = arabicNumbers[1];
+        let currentQuizAnswer = null;
+        let quoteIndex = 0;
+
+        // ==========================================
+        // 2. تشغيل الصوتيات اللطيفة والنطق العربي
+        // ==========================================
+        function playChime(type = 'success') {
+            try {
+                const synth = new Tone.Synth().toDestination();
+                if (type === 'success') {
+                    synth.triggerAttackRelease("C5", "8n");
+                    setTimeout(() => synth.triggerAttackRelease("E5", "8n"), 120);
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease("G4", "16n");
+                } else {
+                    synth.triggerAttackRelease("A3", "8n");
+                }
+            } catch (e) {}
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const msg = new SpeechSynthesisUtterance(text);
+                msg.lang = 'ar-SA';
+                msg.rate = 0.85;
+                msg.pitch = 1.1;
+                window.speechSynthesis.speak(msg);
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-500 text-white',
+                error: 'bg-rose-500 text-white',
+                info: 'bg-gradient-to-r from-joud-pink to-joud-purple text-white'
+            };
+            toast.className = `${colors[type]} px-5 py-3 rounded-2xl shadow-xl font-bold text-sm text-center animate-fade-in pointer-events-auto`;
+            toast.innerHTML = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // ==========================================
+        // 3. تدوير العبارات التحفيزية
+        // ==========================================
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % motivationalQuotes.length;
+            const q1 = document.getElementById('motivational-quote');
+            const q2 = document.getElementById('home-quote');
+            if (q1) {
+                q1.style.opacity = 0;
+                setTimeout(() => {
+                    q1.textContent = motivationalQuotes[quoteIndex];
+                    q1.style.opacity = 1;
+                }, 400);
+            }
+            if (q2) q2.textContent = motivationalQuotes[quoteIndex];
+        }, 5000);
+
+        // ==========================================
+        // 4. نظام تسجيل الدخول وإدارة الزوار
+        // ==========================================
+        function toggleAdminPass(show) {
+            const el = document.getElementById('admin-pass-group');
+            if (show) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+        }
+
+        function getVisitorLogs() {
+            try {
+                return JSON.parse(localStorage.getItem('joud_visitors') || '[]');
+            } catch { return []; }
+        }
+
+        function saveVisitorLog(user) {
+            const logs = getVisitorLogs();
+            logs.unshift({
+                id: user.id,
+                name: user.name,
+                role: user.role === 'admin' ? 'إدارة' : 'طفل/ولي أمر',
+                time: new Date().toLocaleString('ar-SA', { dateStyle: 'short', timeStyle: 'short' }),
+                stars: user.stars || 0
+            });
+            localStorage.setItem('joud_visitors', JSON.stringify(logs));
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('login-name').value.trim();
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const pass = document.getElementById('admin-password').value;
+
+            if (!name) return showToast('الرجاء كتابة اسمك الجميل أولاً!', 'error');
+
+            if (role === 'admin' && pass !== '2026') {
+                return showToast('رمز الإدارة السري غير صحيح! (الرمز الافتراضي: 2026)', 'error');
+            }
+
+            currentUser = {
+                id: Date.now(),
+                name: name,
+                role: role,
+                stars: 0
+            };
+
+            localStorage.setItem('joud_current_user', JSON.stringify(currentUser));
+            saveVisitorLog(currentUser);
+            playChime('success');
+            showToast(`أهلاً بك يا ${name} في روضة الأميرة جود! 💖`, 'info');
+            enterApp();
+        }
+
+        function enterApp() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-header').classList.remove('hidden');
+            document.getElementById('app-content').classList.remove('hidden');
+            document.getElementById('main-footer').classList.remove('hidden');
+
+            document.getElementById('header-user-greeting').textContent = `أهلاً يا ${currentUser.name} ✨`;
+            document.getElementById('hero-user-name').textContent = currentUser.name;
+            document.getElementById('user-stars-count').textContent = currentUser.stars || 0;
+            document.getElementById('quiz-score').textContent = currentUser.stars || 0;
+
+            if (currentUser.role === 'admin') {
+                document.getElementById('admin-nav-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('admin-nav-btn').classList.add('hidden');
+            }
+
+            switchTab('home');
+        }
+
+        function logout() {
+            localStorage.removeItem('joud_current_user');
+            currentUser = null;
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('main-header').classList.add('hidden');
+            document.getElementById('app-content').classList.add('hidden');
+            document.getElementById('main-footer').classList.add('hidden');
+            document.getElementById('login-name').value = '';
+            document.getElementById('admin-password').value = '';
+        }
+
+        function addStars(amount) {
+            if (!currentUser) return;
+            currentUser.stars = (currentUser.stars || 0) + amount;
+            localStorage.setItem('joud_current_user', JSON.stringify(currentUser));
+            document.getElementById('user-stars-count').textContent = currentUser.stars;
+            document.getElementById('quiz-score').textContent = currentUser.stars;
+
+            // تحديث النجوم في سجل الزوار
+            const logs = getVisitorLogs();
+            const found = logs.find(l => l.id === currentUser.id);
+            if (found) {
+                found.stars = currentUser.stars;
+                localStorage.setItem('joud_visitors', JSON.stringify(logs));
+            }
+        }
+
+        // ==========================================
+        // 5. التنقل بين التبويبات
+        // ==========================================
+        function switchTab(tabId) {
+            playChime('click');
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn px-3 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 bg-gradient-to-r from-joud-pink to-joud-purple text-white shadow-md';
+                } else {
+                    btn.className = 'nav-btn px-3 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 text-slate-600 hover:bg-pink-50';
+                }
+            });
+
+            if (tabId === 'admin') renderAdminTable();
+            if (tabId === 'quiz' && !currentQuizAnswer) generateQuizQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 6. بناء شبكة الحروف العربية
+        // ==========================================
+        function initLetters() {
+            const grid = document.getElementById('letters-grid');
+            grid.innerHTML = arabicLetters.map((item, idx) => `
+                <button onclick="selectLetter(${idx})" class="letter-card bg-gradient-to-br ${item.color} text-white rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-md flex flex-col items-center justify-center border-2 border-white">
+                    <span class="text-3xl sm:text-4xl font-black">${item.char}</span>
+                    <span class="text-[11px] sm:text-xs font-bold opacity-90 mt-1">${item.word}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectLetter(index) {
+            currentLetter = arabicLetters[index];
+            document.getElementById('selected-letter-char').textContent = currentLetter.char;
+            document.getElementById('selected-letter-name').textContent = currentLetter.name;
+            document.getElementById('selected-letter-emoji').textContent = currentLetter.emoji;
+            document.getElementById('selected-letter-word').textContent = currentLetter.word;
+            speakCurrentLetter();
+            playChime('click');
+        }
+
+        function speakCurrentLetter() {
+            speakText(`${currentLetter.name}، ${currentLetter.word}`);
+        }
+
+        // ==========================================
+        // 7. بناء شبكة الأرقام
+        // ==========================================
+        function initNumbers() {
+            const grid = document.getElementById('numbers-grid');
+            grid.innerHTML = arabicNumbers.map((item, idx) => `
+                <button onclick="selectNumber(${idx})" class="letter-card bg-white hover:bg-blue-50 text-joud-blue rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-md flex flex-col items-center justify-center border-2 border-blue-100">
+                    <span class="text-3xl sm:text-4xl font-black">${item.ar}</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-slate-500 mt-1">${item.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectNumber(index) {
+            currentNumber = arabicNumbers[index];
+            document.getElementById('selected-number-val').textContent = currentNumber.ar;
+            document.getElementById('selected-number-name').textContent = `${currentNumber.name} (${currentNumber.val})`;
+            const visual = document.getElementById('selected-number-visual');
+            if (currentNumber.val === 0) {
+                visual.innerHTML = '<span class="text-sm text-slate-400 font-bold">لا يوجد عناصر (صفر)</span>';
+            } else {
+                visual.innerHTML = Array(currentNumber.val).fill(`<span>${currentNumber.emoji}</span>`).join('');
+            }
+            speakCurrentNumber();
+            playChime('click');
+        }
+
+        function speakCurrentNumber() {
+            speakText(currentNumber.name);
+        }
+
+        // ==========================================
+        // 8. لعبة الاختبار والتحدي
+        // ==========================================
+        function generateQuizQuestion() {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+
+            const correct = arabicLetters[Math.floor(Math.random() * arabicLetters.length)];
+            currentQuizAnswer = correct;
+
+            let options = [correct];
+            while (options.length < 4) {
+                const rand = arabicLetters[Math.floor(Math.random() * arabicLetters.length)];
+                if (!options.find(o => o.char === rand.char)) options.push(rand);
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            document.getElementById('quiz-question').textContent = `بأي حرف تبدأ كلمة "${correct.word}"؟`;
+            document.getElementById('quiz-emoji').textContent = correct.emoji;
+            document.getElementById('quiz-options').innerHTML = options.map(opt => `
+                <button onclick="checkQuizAnswer('${opt.char}')" class="py-5 rounded-3xl bg-white hover:bg-purple-50 border-2 border-purple-100 text-4xl font-black text-joud-purple shadow-md hover:scale-105 transition-all">
+                    ${opt.char}
+                </button>
+            `).join('');
+        }
+
+        function checkQuizAnswer(selectedChar) {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden');
+
+            if (selectedChar === currentQuizAnswer.char) {
+                playChime('success');
+                addStars(1);
+                feedback.className = 'p-4 rounded-2xl font-black text-lg bg-emerald-100 text-emerald-700 animate-fade-in';
+                feedback.innerHTML = `🎉 أحسنت يا بطل! إجابة صحيحة، حصلت على نجمة ذهبية ⭐`;
+                speakText('أحسنت يا بطل، إجابة صحيحة');
+                setTimeout(generateQuizQuestion, 1800);
+            } else {
+                playChime('error');
+                feedback.className = 'p-4 rounded-2xl font-black text-lg bg-rose-100 text-rose-700 animate-fade-in';
+                feedback.innerHTML = `حاول مرة أخرى يا ذكي! الإجابة ليست ${selectedChar}`;
+                speakText('حاول مرة أخرى');
+            }
+        }
+
+        // ==========================================
+        // 9. لوحة الإدارة (الزوار)
+        // ==========================================
+        function renderAdminTable() {
+            const logs = getVisitorLogs();
+            const tbody = document.getElementById('visitors-table-body');
+            document.getElementById('stat-total-visits').textContent = logs.length;
+            document.getElementById('stat-unique-users').textContent = new Set(logs.map(l => l.name)).size;
+            document.getElementById('stat-last-visitor').textContent = logs.length ? logs[0].name : '-';
+
+            if (!logs.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-400">لا يوجد زوار مسجلين حتى الآن.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = logs.map((log, i) => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="p-4 text-slate-400">${i + 1}</td>
+                    <td class="p-4 font-black text-slate-800">${log.name}</td>
+                    <td class="p-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs ${log.role === 'إدارة' ? 'bg-amber-100 text-amber-700' : 'bg-pink-100 text-joud-pink'}">
+                            ${log.role}
+                        </span>
+                    </td>
+                    <td class="p-4 text-slate-500 text-xs">${log.time}</td>
+                    <td class="p-4 text-amber-500 font-black">${log.stars} ⭐</td>
+                </tr>
+            `).join('');
+        }
+
+        function clearVisitorLogs() {
+            localStorage.removeItem('joud_visitors');
+            renderAdminTable();
+            showToast('تم مسح سجل الزوار بنجاح', 'info');
+        }
+
+        // ==========================================
+        // 10. التشغيل عند تحميل الصفحة
+        // ==========================================
+        window.onload = function() {
+            initLetters();
+            initNumbers();
+            const savedUser = localStorage.getItem('joud_current_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                enterApp();
+            }
+        };
+    </script>
+</body>
+</html>
